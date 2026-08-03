@@ -12,7 +12,7 @@ Um sistema desktop moderno e completo de **Gerenciamento de Tickets e Chamados d
 
 ## 🎯 Destaques do Projeto
 
-- **📊 Quadro Kanban (Trello)**: Gestão visual de chamados por colunas (`Pendente`, `Em andamento`, `Concluído`) com funcionalidade **Drag & Drop** e indicadores dinâmicos.
+- **📊 Quadro Kanban (Trello)**: Gestão visual de chamados por colunas (`Pendente`, `Em andamento`, `Concluído`) e indicadores dinâmicos.
 - **🔐 Controle de Acesso Baseado em Níveis (RBAC)**:
   - **Administrador**: Gestão global de chamados, alteração de status, relatórios e controle de usuários.
   - **Membro**: Abertura de novos chamados, acompanhamento de tickets próprios e visualização do Kanban.
