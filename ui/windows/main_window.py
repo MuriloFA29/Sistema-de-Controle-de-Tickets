@@ -7,7 +7,7 @@ from ui.windows.admin_window import AdminWindow
 from ui.windows.member_window import MemberWindow
 from ui.windows.login_window import LoginWindow
 from ui.theme import ThemeManager
-from ui.styles import BUTTON_STYLE, TITLE_STYLE, SUBTITLE_STYLE
+from ui.styles import BUTTON_STYLE, PRIMARY_BUTTON_STYLE, TITLE_STYLE, SUBTITLE_STYLE
 
 
 class MainWindow(QMainWindow):
@@ -35,14 +35,30 @@ class MainWindow(QMainWindow):
         titulo.setAlignment(Qt.AlignCenter)
         titulo.setStyleSheet(TITLE_STYLE)
 
-        # Botões em coluna
-        btn_login = QPushButton("🔐 Login")
-        btn_cadastro = QPushButton("📝 Cadastrar Usuário")
-        btn_tema = QPushButton()
-        btn_sair = QPushButton("❌ Sair")
+        subtitle = QLabel("Gerenciamento centralizado de suporte e chamados")
+        subtitle.setAlignment(Qt.AlignCenter)
+        subtitle.setStyleSheet(SUBTITLE_STYLE)
 
-        for b in (btn_login, btn_cadastro, btn_tema, btn_sair):
-            b.setStyleSheet(BUTTON_STYLE)
+        # Botões
+        btn_login = QPushButton("🔐 Login no Sistema")
+        btn_login.setMinimumHeight(46)
+        btn_login.setCursor(Qt.PointingHandCursor)
+        btn_login.setStyleSheet(PRIMARY_BUTTON_STYLE)
+
+        btn_cadastro = QPushButton("📝 Cadastrar Novo Usuário")
+        btn_cadastro.setMinimumHeight(44)
+        btn_cadastro.setCursor(Qt.PointingHandCursor)
+        btn_cadastro.setStyleSheet(BUTTON_STYLE)
+
+        btn_tema = QPushButton()
+        btn_tema.setMinimumHeight(44)
+        btn_tema.setCursor(Qt.PointingHandCursor)
+        btn_tema.setStyleSheet(BUTTON_STYLE)
+
+        btn_sair = QPushButton("❌ Sair")
+        btn_sair.setMinimumHeight(44)
+        btn_sair.setCursor(Qt.PointingHandCursor)
+        btn_sair.setStyleSheet(BUTTON_STYLE)
 
         btn_login.clicked.connect(self.abrir_login)
         btn_cadastro.clicked.connect(self.abrir_cadastro)
@@ -50,6 +66,7 @@ class MainWindow(QMainWindow):
         btn_tema.clicked.connect(self.toggle_theme)
 
         layout.addWidget(titulo)
+        layout.addWidget(subtitle)
         layout.addWidget(btn_login)
         layout.addWidget(btn_cadastro)
         layout.addWidget(btn_tema)

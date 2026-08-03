@@ -1,4 +1,10 @@
-# main.py
+"""
+main.py
+Ponto de entrada principal do Sistema de Controle de Tickets.
+Inicializa configurações de banco de dados, aplica temas visuais e roteia o usuário
+para a tela correta (Login, Painel Admin ou Painel Membro).
+"""
+
 import sys
 from PySide6.QtWidgets import QApplication
 
@@ -10,32 +16,32 @@ from ui.theme import ThemeManager
 
 
 def main():
-    """Ponto de entrada principal da aplicação."""
+    """Inicializa as dependências da aplicação e executa a interface gráfica Qt."""
 
-    # Inicialização do BD, pastas e demais estruturas
+    # 1. Garante que o banco SQLite, pastas de anexos e configs existam
     inicializar_sistema()
 
-    # Carregar configs do usuário (settings.json)
+    # 2. Carrega preferências persistidas no arquivo settings.json
     settings = carregar_settings()
 
-    # Aplicação Qt
-    app = QApplication([])
+    # 3. Inicializa a aplicação gráfica Qt
+    app = QApplication(sys.argv)
 
-    # aplicar tema salvo pelo usuário
+    # 4. Aplica o tema salvo pelo usuário (Claro ou Escuro)
     ThemeManager.apply_theme(app, settings.get("tema"))
 
-    # Decidir qual janela abrir
+    # 5. Roteamento: verifica se o Login Automático está ativado
     usuario = settings.get("usuario")
     login_auto = settings.get("login_automatico", False)
 
     if login_auto and usuario:
-        # Se login automático estiver habilitado e houver usuário salvo
+        # Se habilitado, direciona diretamente para o painel correspondente
         if usuario.get("tipo") == "admin":
             window = AdminWindow(usuario)
         else:
             window = MemberWindow(usuario)
     else:
-        # Fluxo normal: abre tela principal (login, cadastro etc.)
+        # Fluxo padrão: abre a tela inicial do sistema (Login/Cadastro)
         window = MainWindow()
 
     window.show()
@@ -44,3 +50,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

@@ -16,31 +16,17 @@ class ThemeManager:
     SETTINGS_FILE = os.path.join(os.getcwd(), 'data', 'settings.json')
 
     @classmethod
-    def _ensure_settings_dir(cls):
-        d = os.path.dirname(cls.SETTINGS_FILE)
-        if not os.path.exists(d):
-            os.makedirs(d)
-
-    @classmethod
     def load_user_theme(cls) -> str:
-        cls._ensure_settings_dir()
-        if not os.path.exists(cls.SETTINGS_FILE):
-            return 'light'
-        try:
-            with open(cls.SETTINGS_FILE, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-                return data.get('theme', 'light')
-        except Exception:
-            return 'light'
+        from core.settings import carregar_settings
+        settings = carregar_settings()
+        return settings.get("tema", "light")
 
     @classmethod
     def save_user_theme(cls, theme: str):
-        cls._ensure_settings_dir()
-        try:
-            with open(cls.SETTINGS_FILE, 'w', encoding='utf-8') as f:
-                json.dump({'theme': theme}, f, ensure_ascii=False, indent=2)
-        except Exception:
-            pass
+        from core.settings import carregar_settings, salvar_settings
+        settings = carregar_settings()
+        settings["tema"] = theme
+        salvar_settings(settings)
 
     @classmethod
     def apply_theme(cls, app: QApplication, theme: Optional[str] = None):
@@ -49,9 +35,7 @@ class ThemeManager:
         css = cls._get_stylesheet(theme)
         if css:
             app.setStyleSheet(css)
-        # aplicar paleta complementar
         cls._apply_palette(app, theme)
-        # persist selection
         cls.save_user_theme(theme)
 
     @classmethod
@@ -64,23 +48,22 @@ class ThemeManager:
     def _apply_palette(cls, app: QApplication, theme: str):
         if theme == 'dark':
             p = QPalette()
-            p.setColor(QPalette.Window, QColor('#121212'))
-            p.setColor(QPalette.WindowText, QColor('#EAEAEA'))
-            p.setColor(QPalette.Base, QColor('#1A1A1A'))
-            p.setColor(QPalette.AlternateBase, QColor('#141414'))
-            p.setColor(QPalette.ToolTipBase, QColor('#EAEAEA'))
-            p.setColor(QPalette.ToolTipText, QColor('#EAEAEA'))
-            p.setColor(QPalette.Text, QColor('#EAEAEA'))
-            p.setColor(QPalette.Button, QColor('#1F1F1F'))
-            p.setColor(QPalette.ButtonText, QColor('#EAEAEA'))
-            p.setColor(QPalette.BrightText, QColor('#FF0000'))
-            p.setColor(QPalette.Highlight, QColor('#3A7BD5'))
-            p.setColor(QPalette.HighlightedText, QColor('#ffffff'))
-            # disabled
-            p.setColor(QPalette.Disabled, QPalette.Text, QColor('#7A7A7A'))
+            p.setColor(QPalette.Window, QColor('#0F172A'))        # Slate 900
+            p.setColor(QPalette.WindowText, QColor('#F8FAFC'))    # Slate 50
+            p.setColor(QPalette.Base, QColor('#1E293B'))          # Slate 800
+            p.setColor(QPalette.AlternateBase, QColor('#334155')) # Slate 700
+            p.setColor(QPalette.ToolTipBase, QColor('#1E293B'))
+            p.setColor(QPalette.ToolTipText, QColor('#F8FAFC'))
+            p.setColor(QPalette.Text, QColor('#F8FAFC'))
+            p.setColor(QPalette.Button, QColor('#1E293B'))
+            p.setColor(QPalette.ButtonText, QColor('#F8FAFC'))
+            p.setColor(QPalette.BrightText, QColor('#F43F5E'))
+            p.setColor(QPalette.Highlight, QColor('#2563EB'))     # Blue 600
+            p.setColor(QPalette.HighlightedText, QColor('#FFFFFF'))
+            p.setColor(QPalette.Disabled, QPalette.Text, QColor('#64748B'))
+            p.setColor(QPalette.Disabled, QPalette.ButtonText, QColor('#64748B'))
             app.setPalette(p)
         else:
-            # reset to default style palette for light theme
             try:
                 default = app.style().standardPalette()
                 app.setPalette(default)
@@ -89,30 +72,158 @@ class ThemeManager:
 
     @classmethod
     def _get_stylesheet(cls, theme: str) -> str:
-        # estilos básicos para uniformizar a interface; pode ser estendido
         if theme == 'dark':
             return """
-                QWidget { background-color: #121212; color: #EAEAEA; }
-                QLabel { color: #EAEAEA; }
-                QGroupBox { border: 1px solid #333; margin-top: 6px; }
-                QGroupBox:title { subcontrol-origin: margin; subcontrol-position: top left; padding: 4px 8px; }
-                QPushButton { background-color: #1F1F1F; border: 1px solid #333; color: #EAEAEA; padding: 6px 10px; border-radius:6px; }
-                QPushButton:hover { background-color: #2A2A2A; }
-                QTextEdit, QLineEdit, QPlainTextEdit { background-color: #1A1A1A; color: #EAEAEA; border: 1px solid #333; }
-                QScrollArea { background: transparent; }
-                QComboBox { background-color: #1A1A1A; color: #EAEAEA; border: 1px solid #333; }
-                QHeaderView::section { background-color: #1F1F1F; color: #EAEAEA; }
-                QTableView { background-color: #141414; color: #EAEAEA; gridline-color: #2A2A2A; }
-                QToolTip { background-color: #EAEAEA; color: #121212; border: 1px solid #444; }
+                QWidget {
+                    color: #F8FAFC;
+                }
+                QMainWindow, QDialog, QMenu {
+                    background-color: #0F172A;
+                    color: #F8FAFC;
+                }
+                QLabel, QPushButton {
+                    color: #F8FAFC;
+                }
+                QGroupBox {
+                    border: 1px solid #334155;
+                    border-radius: 8px;
+                    margin-top: 10px;
+                    padding-top: 10px;
+                    font-weight: 600;
+                    color: #F8FAFC;
+                }
+                QGroupBox:title {
+                    subcontrol-origin: margin;
+                    subcontrol-position: top left;
+                    padding: 0 6px;
+                    color: #94A3B8;
+                }
+                QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QListWidget, QListView, QTreeView {
+                    background-color: #1E293B;
+                    color: #F8FAFC;
+                    border: 1px solid #334155;
+                    border-radius: 8px;
+                    padding: 8px 12px;
+                    selection-background-color: #2563EB;
+                    selection-color: #FFFFFF;
+                }
+                QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus, QListWidget:focus {
+                    border: 1.5px solid #3B82F6;
+                }
+                QComboBox QAbstractItemView {
+                    background-color: #1E293B;
+                    color: #F8FAFC;
+                    border: 1px solid #334155;
+                    selection-background-color: #2563EB;
+                    selection-color: #FFFFFF;
+                }
+                QScrollArea {
+                    background: transparent;
+                    border: none;
+                }
+                QScrollBar:vertical, QScrollBar:horizontal {
+                    background: #0F172A;
+                    width: 8px;
+                    height: 8px;
+                    margin: 0px;
+                }
+                QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+                    background: #334155;
+                    min-height: 20px;
+                    min-width: 20px;
+                    border-radius: 4px;
+                }
+                QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+                    background: #475569;
+                }
+                QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
+                QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+                    height: 0px;
+                    width: 0px;
+                }
+                QHeaderView::section {
+                    background-color: #1E293B;
+                    color: #F8FAFC;
+                    border: 1px solid #334155;
+                    padding: 6px;
+                }
+                QTableView {
+                    background-color: #1E293B;
+                    color: #F8FAFC;
+                    gridline-color: #334155;
+                    border: 1px solid #334155;
+                    border-radius: 8px;
+                }
+                QToolTip {
+                    background-color: #1E293B;
+                    color: #F8FAFC;
+                    border: 1px solid #334155;
+                    padding: 4px;
+                }
             """
-        # light
+        # Light theme
         return """
-            QWidget { background-color: #f7f9fb; color: #222; }
-            QLabel { color: #222; }
-            QGroupBox { border: 1px solid #E0E0E0; margin-top: 6px; }
-            QGroupBox:title { subcontrol-origin: margin; subcontrol-position: top left; padding: 4px 8px; }
-            QPushButton { background-color: #E5E5E5; border: 1px solid #C9C9C9; color: #222; padding: 6px 10px; border-radius:6px; }
-            QPushButton:hover { background-color: #DDDDDD; }
-            QTextEdit, QLineEdit, QPlainTextEdit { background-color: #ffffff; color: #000000; border: 1px solid #cccccc; }
-            QScrollArea { background: transparent; }
+            QWidget {
+                color: #0F172A;
+            }
+            QMainWindow, QDialog, QMenu {
+                background-color: #F8FAFC;
+                color: #0F172A;
+            }
+            QLabel, QPushButton {
+                color: #0F172A;
+            }
+            QGroupBox {
+                border: 1px solid #E2E8F0;
+                border-radius: 8px;
+                margin-top: 10px;
+                padding-top: 10px;
+                font-weight: 600;
+                color: #0F172A;
+            }
+            QGroupBox:title {
+                subcontrol-origin: margin;
+                subcontrol-position: top left;
+                padding: 0 6px;
+                color: #64748B;
+            }
+            QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QListWidget, QListView, QTreeView {
+                background-color: #FFFFFF;
+                color: #0F172A;
+                border: 1px solid #CBD5E1;
+                border-radius: 8px;
+                padding: 8px 12px;
+                selection-background-color: #2563EB;
+                selection-color: #FFFFFF;
+            }
+            QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus, QListWidget:focus {
+                border: 1.5px solid #2563EB;
+            }
+            QScrollArea {
+                background: transparent;
+                border: none;
+            }
+            QScrollBar:vertical, QScrollBar:horizontal {
+                background: #F1F5F9;
+                width: 8px;
+                height: 8px;
+                margin: 0px;
+            }
+            QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+                background: #CBD5E1;
+                min-height: 20px;
+                min-width: 20px;
+                border-radius: 4px;
+            }
+            QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+                background: #94A3B8;
+            }
+            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
+            QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+                height: 0px;
+                width: 0px;
+            }
         """
+
+
+

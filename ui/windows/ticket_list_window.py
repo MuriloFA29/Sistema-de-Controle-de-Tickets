@@ -37,22 +37,23 @@ class TicketListWindow(QWidget):
         # Cabeçalho com título e ações
         header_layout = QHBoxLayout()
         title = QLabel(self.windowTitle())
-        title.setStyleSheet("font-size: 18px; font-weight: bold;")
+        title.setStyleSheet("font-size: 20px; font-weight: bold;")
         header_layout.addWidget(title)
         header_layout.addStretch()
 
         btn_refresh = QPushButton("🔄 Atualizar")
-        btn_refresh.setMinimumHeight(34)
+        btn_refresh.setMinimumHeight(36)
         btn_refresh.clicked.connect(self.carregar_tickets)
         btn_refresh.setStyleSheet(BUTTON_STYLE)
         btn_refresh.setCursor(Qt.PointingHandCursor)
         header_layout.addWidget(btn_refresh)
 
         if not self.admin:
+            from ui.styles import PRIMARY_BUTTON_STYLE
             btn_novo = QPushButton("➕ Novo Ticket")
-            btn_novo.setMinimumHeight(34)
+            btn_novo.setMinimumHeight(36)
             btn_novo.clicked.connect(self.novo_ticket)
-            btn_novo.setStyleSheet(BUTTON_STYLE)
+            btn_novo.setStyleSheet(PRIMARY_BUTTON_STYLE)
             btn_novo.setCursor(Qt.PointingHandCursor)
             header_layout.addWidget(btn_novo)
 

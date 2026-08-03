@@ -7,7 +7,7 @@ from PySide6.QtCore import Qt
 import os
 from functools import partial
 from controllers.ticket_controller import atualizar_status_ticket_flow
-from ui.styles import TITLE_STYLE, INPUT_STYLE, BUTTON_STYLE
+from ui.styles import TITLE_STYLE, INPUT_STYLE, BUTTON_STYLE, PRIMARY_BUTTON_STYLE
 
 
 class TicketDetailDialog(QDialog):
@@ -169,18 +169,12 @@ class TicketDetailDialog(QDialog):
         footer.addWidget(cancelar)
 
         salvar = QPushButton('Salvar')
-        salvar.setStyleSheet(BUTTON_STYLE)
+        salvar.setStyleSheet(PRIMARY_BUTTON_STYLE)
         salvar.setCursor(Qt.PointingHandCursor)
         salvar.clicked.connect(self.salvar)
         footer.addWidget(salvar)
 
         root.addLayout(footer)
-
-        # estilo geral
-        self.setStyleSheet('''
-            QLabel { font-size: 13px; }
-        ''')
-
         self.setLayout(root)
 
     def _resolve_path(self, caminho: str) -> str:

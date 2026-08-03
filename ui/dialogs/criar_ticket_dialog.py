@@ -7,7 +7,7 @@ from controllers.ticket_controller import criar_ticket_flow
 import shutil
 import os
 
-from ui.styles import BUTTON_STYLE, INPUT_STYLE
+from ui.styles import BUTTON_STYLE, PRIMARY_BUTTON_STYLE, INPUT_STYLE
 
 
 class CriarTicketDialog(QDialog):
@@ -15,66 +15,68 @@ class CriarTicketDialog(QDialog):
         super().__init__(parent)
         self.usuario = usuario
         self.setWindowTitle("➕ Criar Novo Ticket")
-        self.setMinimumSize(620, 480)
+        self.setMinimumSize(640, 520)
 
         self.anexos = []
         self.setup_ui()
 
     def setup_ui(self):
         layout = QVBoxLayout()
-        layout.setContentsMargins(20, 20, 20, 20)
-        layout.setSpacing(12)
+        layout.setContentsMargins(24, 20, 24, 20)
+        layout.setSpacing(14)
 
-        titulo_lbl = QLabel("Novo Ticket")
+        titulo_lbl = QLabel("➕ Novo Ticket")
         titulo_lbl.setAlignment(Qt.AlignCenter)
-        titulo_lbl.setStyleSheet(
-            "font-size:20px; font-weight:bold; color:#111;")
+        titulo_lbl.setStyleSheet("font-size: 20px; font-weight: bold;")
 
         self.titulo_input = QLineEdit()
         self.titulo_input.setPlaceholderText("Título do ticket")
-        self.titulo_input.setMinimumHeight(36)
+        self.titulo_input.setMinimumHeight(38)
         self.titulo_input.setStyleSheet(INPUT_STYLE)
 
         self.descricao_input = QTextEdit()
-        self.descricao_input.setPlaceholderText("Descrição do ticket")
-        self.descricao_input.setMinimumHeight(180)
+        self.descricao_input.setPlaceholderText("Descrição detalhada do problema ou solicitação...")
+        self.descricao_input.setMinimumHeight(150)
         self.descricao_input.setStyleSheet(INPUT_STYLE)
 
         self.categoria_input = QLineEdit()
-        self.categoria_input.setPlaceholderText("Categoria do ticket")
-        self.categoria_input.setMinimumHeight(36)
+        self.categoria_input.setPlaceholderText("Categoria (ex: Suporte, Hardware, Rede)")
+        self.categoria_input.setMinimumHeight(38)
         self.categoria_input.setStyleSheet(INPUT_STYLE)
 
         # Lista de anexos
         anexos_label = QLabel("Anexos:")
-        anexos_label.setStyleSheet('font-weight:bold;')
+        anexos_label.setStyleSheet("font-weight: 600;")
         self.anexos_list = QListWidget()
-        self.anexos_list.setMinimumHeight(120)
+        self.anexos_list.setMinimumHeight(100)
         self.anexos_list.setStyleSheet(INPUT_STYLE)
 
         # Botões de ação
         btn_layout = QHBoxLayout()
         btn_layout.setSpacing(8)
 
-        self.anexo_btn = QPushButton("Adicionar anexo")
+        self.anexo_btn = QPushButton("📎 Adicionar Anexo")
         self.anexo_btn.setStyleSheet(BUTTON_STYLE)
+        self.anexo_btn.setCursor(Qt.PointingHandCursor)
         self.anexo_btn.clicked.connect(self.adicionar_anexo)
 
         btn_layout.addWidget(self.anexo_btn)
         btn_layout.addStretch()
 
-        # Botões Salvar / Cancelar explícitos
+        # Botões Salvar / Cancelar
         actions_layout = QHBoxLayout()
         actions_layout.setSpacing(10)
         actions_layout.addStretch()
 
         self.cancel_btn = QPushButton("Cancelar")
         self.cancel_btn.setStyleSheet(BUTTON_STYLE)
+        self.cancel_btn.setCursor(Qt.PointingHandCursor)
         self.cancel_btn.setMinimumWidth(100)
         self.cancel_btn.clicked.connect(self.reject)
 
         self.salvar_btn = QPushButton("Salvar Ticket")
-        self.salvar_btn.setStyleSheet(BUTTON_STYLE)
+        self.salvar_btn.setStyleSheet(PRIMARY_BUTTON_STYLE)
+        self.salvar_btn.setCursor(Qt.PointingHandCursor)
         self.salvar_btn.setMinimumWidth(140)
         self.salvar_btn.clicked.connect(self.salvar_ticket)
 
@@ -91,12 +93,8 @@ class CriarTicketDialog(QDialog):
         layout.addLayout(btn_layout)
         layout.addLayout(actions_layout)
 
-        # estilo leve para combinar com tema global
-        self.setStyleSheet('''
-            QLabel { color: #222; font-size: 13px; }
-        ''')
-
         self.setLayout(layout)
+
 
     def adicionar_anexo(self):
         # Garante que pasta attachments exista

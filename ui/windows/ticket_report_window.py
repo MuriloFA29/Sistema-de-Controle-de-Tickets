@@ -57,9 +57,15 @@ class TicketReportWindow(QWidget):
             ["Todos os status", "Concluído", "Cancelado"])
         self.combo_status.currentIndexChanged.connect(self.aplicar_filtros)
 
-        btn_pdf = QPushButton("Exportar PDF")
+        from ui.styles import PRIMARY_BUTTON_STYLE, INPUT_STYLE
+        self.input_busca.setStyleSheet(INPUT_STYLE)
+        self.combo_categoria.setStyleSheet(INPUT_STYLE)
+        self.combo_usuario.setStyleSheet(INPUT_STYLE)
+        self.combo_status.setStyleSheet(INPUT_STYLE)
+
+        btn_pdf = QPushButton("🖨 Exportar PDF")
         btn_pdf.clicked.connect(self.exportar_pdf)
-        btn_pdf.setStyleSheet(BUTTON_STYLE)
+        btn_pdf.setStyleSheet(PRIMARY_BUTTON_STYLE)
         btn_pdf.setCursor(Qt.PointingHandCursor)
 
         filtros.addWidget(self.input_busca)

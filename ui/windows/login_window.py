@@ -25,33 +25,30 @@ class LoginWindow(QDialog):
     # ---------------------------------------------------------
     def setup_ui(self):
         layout = QVBoxLayout()
-        layout.setContentsMargins(35, 35, 35, 35)
-        layout.setSpacing(18)
+        layout.setContentsMargins(36, 32, 36, 32)
+        layout.setSpacing(16)
 
         # Título
-        titulo = QLabel("Entrar no Sistema")
+        titulo = QLabel("🔐 Entrar no Sistema")
         titulo.setAlignment(Qt.AlignCenter)
-        titulo.setStyleSheet("""
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 15px;
-        """)
+        titulo.setStyleSheet("font-size: 22px; font-weight: bold; margin-bottom: 10px;")
 
         # Inputs
         self.input_usuario = QLineEdit()
-        self.input_usuario.setPlaceholderText("Usuário")
-        self.input_usuario.setMinimumHeight(38)
+        self.input_usuario.setPlaceholderText("Nome de Usuário")
+        self.input_usuario.setMinimumHeight(42)
         self.input_usuario.setStyleSheet(INPUT_STYLE)
 
         self.input_senha = QLineEdit()
         self.input_senha.setPlaceholderText("Senha")
         self.input_senha.setEchoMode(QLineEdit.Password)
-        self.input_senha.setMinimumHeight(38)
+        self.input_senha.setMinimumHeight(42)
         self.input_senha.setStyleSheet(INPUT_STYLE)
 
         # Botão
         btn_login = QPushButton("Entrar")
-        btn_login.setMinimumHeight(40)
+        btn_login.setMinimumHeight(44)
+        btn_login.setCursor(Qt.PointingHandCursor)
         btn_login.setStyleSheet(PRIMARY_BUTTON_STYLE)
         btn_login.clicked.connect(self.fazer_login)
 
